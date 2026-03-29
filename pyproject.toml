@@ -1,0 +1,12 @@
+[project]
+name = "hw-week-08"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[all]>=0.135.2",
+    "prometheus-client>=0.24.1",
+    "sqlmodel>=0.0.37",
+    "uvicorn[standard]>=0.42.0",
+]

@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: week8-monitoring-app
+  namespace: default
+  labels:
+    app: week8-monitoring-app
+  # ServiceMonitor bu label'ı kullanarak servisi keşfeder
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/path: "/metrics"
+    prometheus.io/port: "8000"
+spec:
+  type: ClusterIP          # Cluster içi erişim; dışarıdan test için NodePort yapabilirsiniz
+  selector:
+    app: week8-monitoring-app
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80             # Service portu
+      targetPort: 8000     # Pod portu

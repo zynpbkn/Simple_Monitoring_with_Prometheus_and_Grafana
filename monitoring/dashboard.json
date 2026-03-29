@@ -1,0 +1,89 @@
+{
+  "__inputs": [],
+  "__requires": [
+    { "type": "grafana", "id": "grafana", "name": "Grafana", "version": "10.0.0" },
+    { "type": "datasource", "id": "prometheus", "name": "Prometheus", "version": "1.0.0" }
+  ],
+  "annotations": { "list": [] },
+  "editable": true,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Dakika Başına İstek",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total[1m])) * 60",
+          "legendFormat": "Toplam İstek/dk",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "İstek Süresi (p50/p90/p99)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))",
+          "legendFormat": "p50", "refId": "A"
+        },
+        {
+          "expr": "histogram_quantile(0.90, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))",
+          "legendFormat": "p90", "refId": "B"
+        },
+        {
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))",
+          "legendFormat": "p99", "refId": "C"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Endpoint Kullanımı",
+      "type": "piechart",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "sum by (endpoint) (increase(http_requests_total[1h]))",
+          "legendFormat": "{{endpoint}}", "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Rastgele Sayı",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "random_number_generated",
+          "legendFormat": "Son Değer", "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Uygulama Bilgisi",
+      "type": "text",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 8 },
+      "options": {
+        "mode": "markdown",
+        "content": "## Week 8 Monitoring App\n\n| Alan | Değer |\n|------|-------|\n| **Versiyon** | 1.0.0 |\n| **Uygulama** | week8-monitoring-app |\n| **Namespace** | default |\n\n### Endpointler\n- GET /\n- GET /status\n- GET /random\n- POST /echo\n- GET /metrics"
+      }
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 38,
+  "tags": ["week8", "prometheus", "fastapi"],
+  "time": { "from": "now-30m", "to": "now" },
+  "title": "Week 8 – Uygulama İzleme",
+  "uid": "week8-monitoring",
+  "version": 1
+}

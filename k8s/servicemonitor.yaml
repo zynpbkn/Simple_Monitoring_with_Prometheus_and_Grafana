@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: week8-monitoring-app
+  namespace: monitoring          # Prometheus'un kendi namespace'i ile aynı olmalı
+  labels:
+    release: prometheus          # kube-prometheus-stack'in beklediği label
+spec:
+  # Hangi namespace'lerdeki Service'leri izleyeceğini belirt
+  namespaceSelector:
+    matchNames:
+      - default                  # Uygulamamızın çalıştığı namespace
+  selector:
+    matchLabels:
+      app: week8-monitoring-app  # Service'teki label ile eşleşmeli
+  endpoints:
+    - port: http                 # Service'teki port adı (name: http)
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s
